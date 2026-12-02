@@ -28,38 +28,6 @@ O projeto é **100% estático** (HTML + CSS + JavaScript puro, sem build, sem se
 
 ---
 
-## 🚀 Publicando no GitHub Pages
-
-### Opção A — mais simples (sem Actions)
-
-1. Crie um repositório no GitHub (ex.: `organization-wikibox-emulator`).
-2. Envie todos os arquivos deste projeto para a branch `main` (pelo botão **Add file → Upload files** do próprio GitHub, ou via `git push`).
-3. Vá em **Settings → Pages**.
-4. Em **Build and deployment → Source**, escolha **Deploy from a branch**, selecione `main` e a pasta `/ (root)`. Salve.
-5. Em cerca de um minuto o site estará em `https://SEU-USUARIO.github.io/organization-wikibox-emulator/`.
-
-Endereços por idioma (funcionam automaticamente no GitHub Pages):
-
-| Idioma | Endereço |
-|---|---|
-| Português | `https://SEU-USUARIO.github.io/organization-wikibox-emulator/pt/` |
-| English | `https://SEU-USUARIO.github.io/organization-wikibox-emulator/en/` |
-| Русский | `https://SEU-USUARIO.github.io/organization-wikibox-emulator/ru/` |
-| Français | `https://SEU-USUARIO.github.io/organization-wikibox-emulator/fr/` |
-| Español | `https://SEU-USUARIO.github.io/organization-wikibox-emulator/es/` |
-
-Sem idioma no endereço, o site usa o idioma do navegador (ou o último escolhido). Também funciona `?lang=en`, `?lang=ru` etc.
-
-### Opção B — com GitHub Actions (já incluído)
-
-O arquivo `.github/workflows/pages.yml` publica o site automaticamente a cada *push* na `main`.
-
-1. Envie os arquivos para a branch `main`.
-2. Em **Settings → Pages → Source**, escolha **GitHub Actions**.
-3. Acompanhe a publicação na aba **Actions**.
-
-> O arquivo `.nojekyll` garante que o GitHub Pages sirva os arquivos exatamente como estão.
-
 ### Testando localmente (opcional)
 
 Basta abrir o `index.html` no navegador. Para testar o link compartilhável e a exportação PNG com imagens externas, prefira um servidor local:
