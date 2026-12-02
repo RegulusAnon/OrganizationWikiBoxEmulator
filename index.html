@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organization Wikibox Emulator</title>
+  <meta name="description" content="Organization Wikibox Emulator — alianças e organizações supranacionais · alliances and supranational organizations.">
+  <link rel="alternate" hreflang="pt" href="./?lang=pt">
+  <link rel="alternate" hreflang="en" href="./?lang=en">
+  <link rel="alternate" hreflang="ru" href="./?lang=ru">
+  <link rel="alternate" hreflang="fr" href="./?lang=fr">
+  <link rel="alternate" hreflang="es" href="./?lang=es">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='%23f8f9fa' stroke='%23a2a9b1' stroke-width='4'/%3E%3Crect x='6' y='6' width='52' height='14' rx='4' fill='%233366cc'/%3E%3Crect x='14' y='28' width='14' height='4' fill='%2372777d'/%3E%3Crect x='32' y='28' width='18' height='4' fill='%23202122'/%3E%3Crect x='14' y='38' width='14' height='4' fill='%2372777d'/%3E%3Crect x='32' y='38' width='18' height='4' fill='%23202122'/%3E%3Crect x='14' y='48' width='14' height='4' fill='%2372777d'/%3E%3Crect x='32' y='48' width='18' height='4' fill='%23202122'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="view-banner">
+    <span data-i18n="ui.viewBanner">Visualização do wikibox.</span>
+    <a class="wiki-link" href="#" id="editThis" data-i18n="ui.editHere">Editar no Organization Wikibox Emulator</a>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">▤</span>
+      <div>
+        <strong>Organization Wikibox Emulator</strong>
+        <small data-i18n="ui.subtitle">Alianças &amp; Organizações Supranacionais</small>
+      </div>
+    </div>
+    <nav class="toolbar" aria-label="Toolbar">
+      <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="ui.language" aria-label="Idioma"></div>
+      <span class="sep" aria-hidden="true"></span>
+      <label class="select-wrap">
+        <span class="sr-only" data-i18n="ui.presetsTitle">Carregar um modelo</span>
+        <select id="presetSelect"></select>
+      </label>
+      <button type="button" id="btnNew" data-i18n="ui.new" data-i18n-title="ui.newTitle">Novo</button>
+      <button type="button" id="btnLibrary" data-i18n="ui.library" data-i18n-title="ui.libraryTitle">Biblioteca</button>
+      <button type="button" id="btnSave" data-i18n="ui.save" data-i18n-title="ui.saveTitle">Salvar</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="btnShare" class="primary" data-i18n="ui.copyLink" data-i18n-title="ui.copyLinkTitle">Copiar link</button>
+      <div class="menu">
+        <button type="button" id="btnExport" aria-haspopup="true" aria-expanded="false" data-i18n="ui.export">Exportar ▾</button>
+        <div class="menu-list" id="exportMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-export="png" data-i18n="ui.exPng">Imagem PNG</button>
+          <button type="button" role="menuitem" data-export="wikitext" data-i18n="ui.exWikitext">Wikitexto (predefinição)</button>
+          <button type="button" role="menuitem" data-export="html" data-i18n="ui.exHtml">HTML do wikibox</button>
+          <button type="button" role="menuitem" data-export="json" data-i18n="ui.exJson">Arquivo JSON</button>
+          <button type="button" role="menuitem" data-export="view" data-i18n="ui.exView">Abrir só o wikibox</button>
+        </div>
+      </div>
+      <button type="button" id="btnImport" data-i18n="ui.import" data-i18n-title="ui.importTitle">Importar</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" id="btnTheme" class="icon" data-i18n-title="ui.theme" title="Alternar tema">◐</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="editor" data-i18n-aria="ui.editor" aria-label="Editor">
+      <form id="editorForm" autocomplete="off" onsubmit="return false"></form>
+    </section>
+
+    <section class="preview" data-i18n-aria="ui.preview" aria-label="Pré-visualização">
+      <div class="preview-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" class="tab active" data-mode="article" aria-selected="true" data-i18n="ui.tabArticle">Artigo</button>
+          <button type="button" role="tab" class="tab" data-mode="box" aria-selected="false" data-i18n="ui.tabBox">Só o wikibox</button>
+        </div>
+        <span class="hint" data-i18n="ui.hint">As alterações aparecem em tempo real e são salvas automaticamente neste navegador.</span>
+      </div>
+      <div class="wiki-page" id="wikiPage">
+        <article class="wiki-article" id="wikiArticle">
+          <h1 class="wiki-title" id="wikiTitle"></h1>
+          <div class="wiki-sub" id="wikiSub"></div>
+          <div class="wiki-body">
+            <div id="infoboxHost"></div>
+            <div id="wikiLead" class="wiki-lead"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="ui.footer">Organization Wikibox Emulator · feito para rodar 100% no GitHub Pages</span> · <strong>Powered by Patheon Team</strong>
+  </footer>
+
+  <dialog id="dlg">
+    <form method="dialog" class="dlg-inner">
+      <header class="dlg-head">
+        <h2 id="dlgTitle"></h2>
+        <button value="close" class="icon" data-i18n-title="ui.close" aria-label="Fechar">✕</button>
+      </header>
+      <div id="dlgBody" class="dlg-body"></div>
+      <footer class="dlg-foot" id="dlgFoot"></footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
